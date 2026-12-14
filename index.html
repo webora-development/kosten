@@ -15,184 +15,221 @@
   :root {
     --bg: #0f1115; --card: #181b22; --card2: #1f232c; --line: #2a2f3a;
     --text: #e8eaef; --muted: #8b93a3; --in: #3ccf8e; --out: #ff6b6b; --accent: #7c9cff;
-    --radius: 14px;
+    --radius: 16px;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--bg); color: var(--text);
-    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 80px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-  h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
-  .month { display: flex; align-items: center; gap: 6px; }
-  .month strong { min-width: 150px; text-align: center; font-size: 16px; }
-  button, .btn { background: var(--card2); color: var(--text); border: 1px solid var(--line);
-    border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer; }
-  button:hover { border-color: #3a4150; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; font-weight: 600; }
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 12px; font-weight: 600; }
+  .month { display: flex; align-items: center; gap: 4px; }
+  .month strong { min-width: 118px; text-align: center; font-size: 15px; }
+  button { background: var(--card2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 12px; padding: 9px 13px; font: inherit; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; font-weight: 650; }
   button.danger { color: var(--out); }
   button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
-  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
-  .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
-  .card .val { font-size: 22px; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  button.icon { padding: 6px 11px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
   .in { color: var(--in); } .out { color: var(--out); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-  h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 12px; font-weight: 600; }
-  .cat { margin-bottom: 10px; }
-  .cat-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
-  .cat-top span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
-  .bar { height: 7px; background: var(--card2); border-radius: 99px; overflow: hidden; }
-  .bar i { display: block; height: 100%; border-radius: 99px; }
-  .empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
-  form.add { display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 8px; }
-  form.add .full { grid-column: 1 / -1; }
+  .muted { color: var(--muted); } .sub { color: var(--muted); font-size: 12px; }
   input, select { width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--line);
-    border-radius: 10px; padding: 9px 10px; font: inherit; }
+    border-radius: 12px; padding: 11px 12px; font: inherit; font-size: 16px; }
   input:focus, select:focus { outline: none; border-color: var(--accent); }
-  .seg { display: flex; background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-  .seg button { flex: 1; border: 0; background: transparent; padding: 6px; color: var(--muted); }
-  .seg button.on.out { background: rgba(255,107,107,.15); color: var(--out); }
-  .seg button.on.in { background: rgba(60,207,142,.15); color: var(--in); }
-  .row-check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
-  .row-check input { width: auto; }
-  .formfoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  table { width: 100%; border-collapse: collapse; }
-  td { padding: 10px 6px; border-top: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
-  td.amt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
-  td.date { color: var(--muted); white-space: nowrap; width: 60px; }
-  .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; margin-left: 6px; white-space: nowrap; }
-  .sub { color: var(--muted); font-size: 12px; }
-  tr.click { cursor: pointer; } tr.click:hover td { background: rgba(255,255,255,.02); }
-  .chart svg { width: 100%; height: auto; display: block; }
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; }
-  .tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 18px; }
+  .page { display: none; } .page.on { display: block; }
+
+  /* Kreisdiagramm */
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; }
+  .donut { position: relative; width: 230px; height: 230px; }
+  .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .donut .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .donut .big { font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .legend { width: 100%; margin-top: 16px; display: grid; gap: 8px; }
+  .legend div { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+  .legend i { width: 11px; height: 11px; border-radius: 4px; flex: none; }
+  .legend span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 16px; }
+  .totals div { background: var(--card2); border-radius: 12px; padding: 10px 12px; }
+  .totals b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+  /* Eintragen */
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .chips button { padding: 11px 8px; font-size: 14px; border-radius: 12px; }
+  .chips button.on { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .amount { font-size: 24px !important; font-weight: 650; text-align: center; }
+  .stack { display: grid; gap: 8px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ok { text-align: center; color: var(--in); font-size: 14px; height: 18px; margin-top: 6px; opacity: 0; transition: opacity .2s; }
+  .ok.show { opacity: 1; }
+
+  /* Listen */
+  .mhead { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 6px; }
+  .mhead strong { font-size: 15px; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-top: 1px solid var(--line); cursor: pointer; }
+  .item:first-child { border-top: 0; }
+  .dot { width: 34px; height: 34px; border-radius: 11px; flex: none; display: grid; place-items: center; font-size: 15px; }
+  .item .txt { flex: 1; min-width: 0; }
+  .item .txt div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .amt { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .empty { color: var(--muted); font-size: 14px; padding: 6px 2px; }
+  .filter { display: flex; gap: 6px; margin-bottom: 4px; }
+  .filter button { flex: 1; padding: 8px; font-size: 14px; }
+  .filter button.on { border-color: var(--accent); color: var(--accent); }
+  .sumline { display: flex; justify-content: space-between; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--line); font-weight: 650; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+  .tools button { font-size: 13px; }
+
+  /* Navigation unten */
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(15,17,21,.92); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+  nav.tabs a { flex: 1; max-width: 190px; text-align: center; padding: 10px 0 9px; color: var(--muted); text-decoration: none; font-size: 12px; }
+  nav.tabs a svg { display: block; margin: 0 auto 3px; width: 22px; height: 22px; }
+  nav.tabs a.on { color: var(--accent); }
+
   dialog { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; width: min(440px, 92vw); }
   dialog::backdrop { background: rgba(0,0,0,.6); }
-  dialog .fields { display: grid; gap: 8px; margin: 12px 0; }
-  dialog .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-  .filter { display: flex; gap: 6px; }
-  .filter button.on { border-color: var(--accent); color: var(--accent); }
-  @media (max-width: 720px) {
-    .cards { grid-template-columns: 1fr 1fr; }
-    .grid2 { grid-template-columns: 1fr; }
-    form.add { grid-template-columns: 1fr 1fr; }
-    .month strong { min-width: 120px; }
-    input, select { font-size: 16px; }
-    h1 { font-size: 18px; }
-  }
+  dialog .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Kosten</h1>
-    <div class="month">
-      <button id="prev" aria-label="Vormonat">‹</button>
-      <strong id="monthLabel"></strong>
-      <button id="next" aria-label="Nächster Monat">›</button>
-      <button id="today" class="ghost">Heute</button>
+
+  <!-- ===== Seite 1: Übersicht ===== -->
+  <section class="page" id="p-home">
+    <header>
+      <h1>Übersicht</h1>
+      <div class="month">
+        <button class="icon" data-mon="-1" aria-label="Vormonat">‹</button>
+        <strong class="monthLabel"></strong>
+        <button class="icon" data-mon="1" aria-label="Nächster Monat">›</button>
+      </div>
+    </header>
+
+    <div class="card donut-wrap">
+      <div class="donut">
+        <svg viewBox="0 0 42 42" id="donut"></svg>
+        <div class="center"><div class="sub" id="dLabel"></div><div class="big" id="dBig"></div><div class="sub" id="dSmall"></div></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="totals">
+        <div><span class="sub">Einnahmen</span><b class="in" id="tIn"></b></div>
+        <div><span class="sub">Ausgaben</span><b class="out" id="tOut"></b></div>
+      </div>
     </div>
-  </header>
 
-  <section class="cards">
-    <div class="card"><div class="label">Einnahmen</div><div class="val in" id="sIn"></div></div>
-    <div class="card"><div class="label">Ausgaben</div><div class="val out" id="sOut"></div></div>
-    <div class="card"><div class="label">Übrig</div><div class="val" id="sBal"></div></div>
-    <div class="card"><div class="label">Sparquote</div><div class="val" id="sRate"></div></div>
-  </section>
-
-  <section class="card" style="margin-bottom:14px">
-    <h2>Neuer Eintrag</h2>
-    <form class="add" id="addForm" autocomplete="off">
-      <div class="seg full" id="typeSeg">
-        <button type="button" data-t="out" class="on out">Ausgabe</button>
-        <button type="button" data-t="in" class="in">Einnahme</button>
-      </div>
-      <input id="fAmount" type="text" inputmode="decimal" placeholder="Betrag €" required>
-      <select id="fCat"></select>
-      <input id="fNote" type="text" placeholder="Beschreibung (z. B. Miete)">
-      <input id="fDate" type="date" required>
-      <div class="formfoot full">
-        <label class="row-check"><input type="checkbox" id="fRec"> Jeden Monat (Fixkosten / Gehalt)</label>
-        <button class="primary" type="submit">Hinzufügen</button>
-      </div>
-    </form>
-  </section>
-
-  <section class="grid2">
     <div class="card">
-      <h2>Ausgaben nach Kategorie</h2>
-      <div id="cats"></div>
-    </div>
-    <div class="card chart">
-      <h2>Letzte 6 Monate</h2>
-      <div id="chart"></div>
-      <div class="legend"><span><i style="background:var(--in)"></i>Einnahmen</span><span><i style="background:var(--out)"></i>Ausgaben</span></div>
+      <h2>Eintragen</h2>
+      <form id="quick" class="stack" autocomplete="off">
+        <input id="qAmount" class="amount" type="text" inputmode="decimal" placeholder="0,00 €" required>
+        <div class="chips" id="qChips"></div>
+        <input id="qNote" type="text" placeholder="Notiz – was hast du gekauft?">
+        <div class="row2">
+          <input id="qDate" type="date" required>
+          <button class="primary" type="submit">Eintragen</button>
+        </div>
+        <div class="ok" id="qOk">Gespeichert ✓</div>
+      </form>
     </div>
   </section>
 
-  <section class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-      <h2 style="margin:0">Einträge im Monat</h2>
-      <div class="filter" id="filter">
-        <button data-f="all" class="on">Alle</button>
-        <button data-f="out">Ausgaben</button>
-        <button data-f="in">Einnahmen</button>
-      </div>
+  <!-- ===== Seite 2: Verlauf ===== -->
+  <section class="page" id="p-history">
+    <header><h1>Verlauf</h1></header>
+    <div class="filter" id="hFilter">
+      <button data-f="all" class="on">Alles</button>
+      <button data-f="out">Ausgaben</button>
+      <button data-f="in">Einnahmen</button>
     </div>
-    <div class="sub" id="fixInfo" style="margin-bottom:8px"></div>
-    <table><tbody id="list"></tbody></table>
+    <div id="history"></div>
+    <div class="tools">
+      <button id="exportCsv">CSV exportieren</button>
+      <button id="exportJson">Backup speichern</button>
+      <button id="importJson">Backup laden</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
   </section>
 
-  <div class="tools">
-    <button id="exportCsv">CSV exportieren</button>
-    <button id="exportJson">Backup speichern</button>
-    <button id="importJson">Backup laden</button>
-    <input type="file" id="importFile" accept="application/json" hidden>
-  </div>
+  <!-- ===== Seite 3: Fixkosten ===== -->
+  <section class="page" id="p-fixed">
+    <header><h1>Fixkosten</h1></header>
+    <div class="card">
+      <h2>Neu: monatlich fest</h2>
+      <form id="fixForm" class="stack" autocomplete="off">
+        <input id="xName" type="text" placeholder="Name (z. B. Miete, Handy, Gehalt)" required>
+        <div class="row2">
+          <input id="xAmount" type="text" inputmode="decimal" placeholder="Betrag pro Monat €" required>
+          <select id="xType"><option value="out">Kosten</option><option value="in">Einnahme</option></select>
+        </div>
+        <div class="row2">
+          <label class="sub" style="align-self:center">Gilt ab Monat</label>
+          <input id="xStart" type="month" required>
+        </div>
+        <button class="primary" type="submit">Hinzufügen</button>
+      </form>
+    </div>
+    <div class="card"><h2>Fixe Kosten</h2><div id="fixOut"></div></div>
+    <div class="card"><h2>Feste Einnahmen</h2><div id="fixIn"></div></div>
+  </section>
 </div>
 
-<dialog id="editDlg">
-  <form method="dialog" id="editForm">
+<nav class="tabs">
+  <a href="#home" data-p="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg>Übersicht</a>
+  <a href="#history" data-p="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Verlauf</a>
+  <a href="#fixed" data-p="fixed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Fixkosten</a>
+</nav>
+
+<!-- Eintrag bearbeiten -->
+<dialog id="entryDlg">
+  <form method="dialog" id="entryForm" class="stack">
     <h2 style="margin:0">Eintrag bearbeiten</h2>
-    <div class="fields">
-      <div class="seg" id="eTypeSeg">
-        <button type="button" data-t="out" class="out">Ausgabe</button>
-        <button type="button" data-t="in" class="in">Einnahme</button>
-      </div>
-      <input id="eAmount" type="text" inputmode="decimal" required>
-      <select id="eCat"></select>
-      <input id="eNote" type="text" placeholder="Beschreibung">
-      <input id="eDate" type="date" required>
-      <label class="row-check"><input type="checkbox" id="eRec"> Jeden Monat</label>
-      <div class="sub" id="eRecInfo"></div>
-    </div>
+    <input id="eAmount" class="amount" type="text" inputmode="decimal" required>
+    <div class="chips" id="eChips"></div>
+    <input id="eNote" type="text" placeholder="Notiz">
+    <input id="eDate" type="date" required>
     <div class="actions">
-      <button type="button" class="danger" id="eStop" hidden>Ab diesem Monat beenden</button>
       <button type="button" class="danger" id="eDel">Löschen</button>
-      <button type="button" class="ghost" id="eCancel">Abbrechen</button>
+      <button type="button" class="ghost" data-close>Abbrechen</button>
+      <button type="submit" class="primary">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fixposten bearbeiten -->
+<dialog id="fixDlg">
+  <form method="dialog" id="fixEditForm" class="stack">
+    <h2 style="margin:0">Fixposten bearbeiten</h2>
+    <input id="fName" type="text" required>
+    <div class="row2">
+      <input id="fAmount" type="text" inputmode="decimal" required>
+      <select id="fType"><option value="out">Kosten</option><option value="in">Einnahme</option></select>
+    </div>
+    <div class="row2"><label class="sub" style="align-self:center">Gilt ab Monat</label><input id="fStart" type="month" required></div>
+    <div class="sub" id="fInfo"></div>
+    <div class="actions">
+      <button type="button" class="danger" id="fStop">Kündigen (ab nächstem Monat)</button>
+      <button type="button" class="danger" id="fDel">Ganz löschen</button>
+      <button type="button" class="ghost" data-close>Abbrechen</button>
       <button type="submit" class="primary">Speichern</button>
     </div>
   </form>
 </dialog>
 
 <script>
-const CATS = {
-  out: ['Wohnen', 'Lebensmittel', 'Mobilität', 'Versicherungen', 'Abos & Verträge', 'Restaurant & Ausgehen',
-        'Freizeit', 'Shopping & Kleidung', 'Gesundheit', 'Bildung', 'Geschäftlich', 'Sparen & Anlegen', 'Sonstiges'],
-  in:  ['Gehalt', 'Selbstständig (webora)', 'Nebenjob', 'Zinsen & Dividenden', 'Erstattung', 'Geschenk', 'Sonstiges']
-};
-const COLORS = ['#7c9cff','#ff6b6b','#ffb454','#3ccf8e','#c38cff','#4fd1e8','#ff8fb1','#a3d977','#f2d45c','#8fa3c7','#e8875a','#6fcfb5','#b0b0b0'];
+// ---------- Kategorien ----------
+const KINDS = [
+  { id: 'Einkauf Arbeit', type: 'out', color: '#ffb454', icon: '💼' },
+  { id: 'Einkauf Home',   type: 'out', color: '#c38cff', icon: '🏠' },
+  { id: 'Einkauf Random', type: 'out', color: '#ff6b6b', icon: '🛍️' },
+  { id: 'Einnahme',       type: 'in',  color: '#3ccf8e', icon: '💶' },
+];
+const FIX_COLOR = '#7c9cff', OTHER_COLOR = '#8fa3c7', REST_COLOR = '#2f6f55';
+const kind = id => KINDS.find(k => k.id === id);
 const KEY = 'kosten-app-v1';
 
+// ---------- Daten ----------
 let data = load();
-let view = ym(new Date());
-let addType = 'out';
-let filter = 'all';
-let editing = null, editType = 'out';
-
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY)) || { entries: [] }; }
   catch { return { entries: [] }; }
@@ -202,222 +239,266 @@ function save() {
   catch { if (!save.warned) { save.warned = true; alert('Speichern im Browser nicht möglich – bitte „Backup speichern“ nutzen.'); } }
 }
 
+// ---------- Helfer ----------
 const eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
 const fmt = n => eur.format(n);
+const $ = id => document.getElementById(id);
 function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function todayStr() { const d = new Date(); return ym(d) + '-' + String(d.getDate()).padStart(2, '0'); }
 function addMonths(m, k) { const [y, mo] = m.split('-').map(Number); return ym(new Date(y, mo - 1 + k, 1)); }
 function monthName(m) { const [y, mo] = m.split('-').map(Number);
   return new Date(y, mo - 1, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }); }
 function parseAmt(s) { s = String(s).trim().replace(/\s|€/g, '');
-  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  if (s.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
   const n = parseFloat(s); return isFinite(n) ? Math.round(Math.abs(n) * 100) / 100 : NaN; }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+const amtStr = n => String(n.toFixed(2)).replace('.', ',');
 
-// Einträge eines Monats: einmalige mit passendem Datum + wiederkehrende, die in dem Monat laufen
+const fixed = () => data.entries.filter(e => e.recurring);
+const singles = () => data.entries.filter(e => !e.recurring);
+const fixActive = (e, m) => e.date.slice(0, 7) <= m && (!e.end || m <= e.end);
+
+// Alle Buchungen eines Monats (einmalige + laufende Fixposten)
 function entriesFor(m) {
-  return data.entries.filter(e => {
-    const start = e.date.slice(0, 7);
-    if (!e.recurring) return start === m;
-    return start <= m && (!e.end || m <= e.end);
-  }).map(e => {
-    if (!e.recurring) return e;
-    const day = Math.min(+e.date.slice(8, 10), new Date(+m.slice(0, 4), +m.slice(5, 7), 0).getDate());
-    return { ...e, shownDate: m + '-' + String(day).padStart(2, '0') };
-  }).sort((a, b) => (b.shownDate || b.date).localeCompare(a.shownDate || a.date));
+  const last = new Date(+m.slice(0, 4), +m.slice(5, 7), 0).getDate();
+  const fx = fixed().filter(e => fixActive(e, m)).map(e => ({ ...e,
+    shownDate: m + '-' + String(Math.min(+e.date.slice(8, 10) || 1, last)).padStart(2, '0') }));
+  return [...singles().filter(e => e.date.slice(0, 7) === m), ...fx]
+    .sort((a, b) => (b.shownDate || b.date).localeCompare(a.shownDate || a.date));
 }
-function totals(m) {
-  let i = 0, o = 0;
-  for (const e of entriesFor(m)) e.type === 'in' ? i += e.amount : o += e.amount;
-  return { i, o };
+function totals(list) {
+  let i = 0, o = 0; for (const e of list) e.type === 'in' ? i += e.amount : o += e.amount; return { i, o };
 }
 
-function fillCats(sel, type, val) {
-  sel.innerHTML = CATS[type].map(c => `<option${c === val ? ' selected' : ''}>${c}</option>`).join('');
+// ---------- Navigation ----------
+let view = ym(new Date());
+function showPage() {
+  const p = (location.hash || '#home').slice(1);
+  const page = ['home', 'history', 'fixed'].includes(p) ? p : 'home';
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + page));
+  document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.p === page));
+  window.scrollTo(0, 0);
 }
-function setSeg(seg, t) {
-  seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-}
+addEventListener('hashchange', showPage);
+document.querySelectorAll('[data-mon]').forEach(b => b.onclick = () => { view = addMonths(view, +b.dataset.mon); renderHome(); });
 
-function render() {
-  document.getElementById('monthLabel').textContent = monthName(view);
-  const { i, o } = totals(view);
-  const bal = i - o;
-  document.getElementById('sIn').textContent = fmt(i);
-  document.getElementById('sOut').textContent = fmt(o);
-  const sb = document.getElementById('sBal');
-  sb.textContent = fmt(bal); sb.className = 'val ' + (bal >= 0 ? 'in' : 'out');
-  document.getElementById('sRate').textContent = i > 0 ? Math.round(bal / i * 100) + ' %' : '–';
-
-  // Kategorien
+// ---------- Seite 1: Übersicht ----------
+function renderHome() {
+  document.querySelectorAll('.monthLabel').forEach(el => el.textContent = monthName(view));
   const list = entriesFor(view);
-  const byCat = {};
-  list.filter(e => e.type === 'out').forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.amount);
-  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  const max = cats.length ? cats[0][1] : 1;
-  document.getElementById('cats').innerHTML = cats.length ? cats.map(([c, v]) => {
-    const col = COLORS[CATS.out.indexOf(c) % COLORS.length] || '#888';
-    return `<div class="cat"><div class="cat-top"><span>${esc(c)}</span><span>${fmt(v)} · ${Math.round(v / o * 100)} %</span></div>
-      <div class="bar"><i style="width:${v / max * 100}%;background:${col}"></i></div></div>`;
-  }).join('') : '<div class="empty">Noch keine Ausgaben in diesem Monat.</div>';
+  const { i, o } = totals(list);
+  $('tIn').textContent = fmt(i); $('tOut').textContent = fmt(o);
 
-  // Fixkosten-Info
-  const fixOut = list.filter(e => e.recurring && e.type === 'out').reduce((s, e) => s + e.amount, 0);
-  const fixIn = list.filter(e => e.recurring && e.type === 'in').reduce((s, e) => s + e.amount, 0);
-  document.getElementById('fixInfo').textContent = (fixOut || fixIn)
-    ? `Davon monatlich fest: ${fmt(fixIn)} Einnahmen, ${fmt(fixOut)} Ausgaben` : '';
-
-  // Liste
-  const shown = list.filter(e => filter === 'all' || e.type === filter);
-  document.getElementById('list').innerHTML = shown.length ? shown.map(e => {
-    const d = (e.shownDate || e.date);
-    return `<tr class="click" data-id="${e.id}">
-      <td class="date">${d.slice(8, 10)}.${d.slice(5, 7)}.</td>
-      <td>${esc(e.note || e.cat)}${e.recurring ? '<span class="tag">monatlich</span>' : ''}
-        <div class="sub">${e.note ? esc(e.cat) : ''}</div></td>
-      <td class="amt ${e.type}">${e.type === 'in' ? '+' : '−'} ${fmt(e.amount)}</td></tr>`;
-  }).join('') : '<tr><td class="empty" colspan="3">Keine Einträge.</td></tr>';
-
-  renderChart();
-}
-
-function renderChart() {
-  const months = [...Array(6)].map((_, k) => addMonths(view, k - 5));
-  const vals = months.map(totals);
-  const max = Math.max(1, ...vals.flatMap(v => [v.i, v.o]));
-  const W = 600, H = 170, pad = 22, gw = W / 6, bw = 22;
-  let s = `<svg viewBox="0 0 ${W} ${H}">`;
-  vals.forEach((v, k) => {
-    const x = k * gw + gw / 2;
-    const hi = (v.i / max) * (H - pad - 8), ho = (v.o / max) * (H - pad - 8);
-    const cur = months[k] === view;
-    s += `<rect x="${x - bw - 2}" y="${H - pad - hi}" width="${bw}" height="${hi}" rx="4" fill="var(--in)" opacity="${cur ? 1 : .55}"><title>Einnahmen ${fmt(v.i)}</title></rect>`;
-    s += `<rect x="${x + 2}" y="${H - pad - ho}" width="${bw}" height="${ho}" rx="4" fill="var(--out)" opacity="${cur ? 1 : .55}"><title>Ausgaben ${fmt(v.o)}</title></rect>`;
-    const lbl = new Date(+months[k].slice(0, 4), +months[k].slice(5, 7) - 1, 1).toLocaleDateString('de-DE', { month: 'short' });
-    s += `<text x="${x}" y="${H - 5}" text-anchor="middle" font-size="17" fill="${cur ? 'var(--text)' : 'var(--muted)'}">${lbl}</text>`;
+  // Segmente: Fixkosten, die drei Einkaufsarten, Sonstiges (alte Kategorien), Übrig
+  const seg = [];
+  const fixSum = list.filter(e => e.recurring && e.type === 'out').reduce((s, e) => s + e.amount, 0);
+  if (fixSum) seg.push({ name: 'Fixkosten', v: fixSum, c: FIX_COLOR });
+  KINDS.filter(k => k.type === 'out').forEach(k => {
+    const v = list.filter(e => !e.recurring && e.cat === k.id).reduce((s, e) => s + e.amount, 0);
+    if (v) seg.push({ name: k.id, v, c: k.color });
   });
-  document.getElementById('chart').innerHTML = s + '</svg>';
+  const other = list.filter(e => !e.recurring && e.type === 'out' && !kind(e.cat)).reduce((s, e) => s + e.amount, 0);
+  if (other) seg.push({ name: 'Sonstiges', v: other, c: OTHER_COLOR });
+  const rest = i - o;
+  if (rest > 0) seg.push({ name: 'Übrig', v: rest, c: REST_COLOR });
+
+  const total = seg.reduce((s, x) => s + x.v, 0);
+  const R = 15.9155; // Umfang = 100
+  let svg = `<circle cx="21" cy="21" r="${R}" fill="none" stroke="var(--card2)" stroke-width="5"/>`;
+  let off = 0;
+  seg.forEach(s => {
+    const p = s.v / total * 100;
+    const gap = seg.length > 1 ? .6 : 0;
+    svg += `<circle cx="21" cy="21" r="${R}" fill="none" stroke="${s.c}" stroke-width="5"
+      stroke-dasharray="${Math.max(p - gap, 0)} ${100 - Math.max(p - gap, 0)}" stroke-dashoffset="${-off}"/>`;
+    off += p;
+  });
+  $('donut').innerHTML = svg;
+
+  if (i > 0) {
+    $('dLabel').textContent = rest >= 0 ? 'Übrig' : 'Im Minus';
+    $('dBig').textContent = fmt(rest);
+    $('dBig').className = 'big ' + (rest >= 0 ? 'in' : 'out');
+    $('dSmall').textContent = `${Math.round(o / i * 100)} % ausgegeben`;
+  } else {
+    $('dLabel').textContent = 'Ausgegeben';
+    $('dBig').textContent = fmt(o); $('dBig').className = 'big';
+    $('dSmall').textContent = o ? 'noch keine Einnahmen' : 'noch nichts eingetragen';
+  }
+  $('legend').innerHTML = seg.map(s => `<div><i style="background:${s.c}"></i><span>${s.name}</span>
+    <span>${fmt(s.v)}<span class="muted"> · ${Math.round(s.v / total * 100)} %</span></span></div>`).join('');
 }
 
-// Neuer Eintrag
-const fCat = document.getElementById('fCat');
-fillCats(fCat, 'out');
-function defaultDate() {
-  const now = new Date();
-  return ym(now) === view ? view + '-' + String(now.getDate()).padStart(2, '0') : view + '-01';
+// Schnell-Eintrag
+let qKind = 'Einkauf Random';
+function chips(el, current, onPick) {
+  el.innerHTML = KINDS.map(k => `<button type="button" data-k="${k.id}" style="--c:${k.color}" class="${k.id === current ? 'on' : ''}">${k.icon} ${k.id}</button>`).join('');
+  el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); onPick(b.dataset.k); };
 }
-document.getElementById('fDate').value = defaultDate();
-document.getElementById('typeSeg').addEventListener('click', ev => {
-  const t = ev.target.dataset.t; if (!t) return;
-  addType = t; setSeg(ev.currentTarget, t); fillCats(fCat, t);
-});
-document.getElementById('addForm').addEventListener('submit', ev => {
+chips($('qChips'), qKind, k => qKind = k);
+$('qDate').value = todayStr();
+$('quick').addEventListener('submit', ev => {
   ev.preventDefault();
-  const amount = parseAmt(document.getElementById('fAmount').value);
-  if (!(amount > 0)) { document.getElementById('fAmount').focus(); return; }
-  data.entries.push({
-    id: uid(), type: addType, amount, cat: fCat.value,
-    note: document.getElementById('fNote').value.trim(),
-    date: document.getElementById('fDate').value,
-    recurring: document.getElementById('fRec').checked
-  });
+  const amount = parseAmt($('qAmount').value);
+  if (!(amount > 0)) { $('qAmount').focus(); return; }
+  const k = kind(qKind);
+  data.entries.push({ id: uid(), type: k.type, amount, cat: k.id, note: $('qNote').value.trim(), date: $('qDate').value, recurring: false });
   save();
-  document.getElementById('fAmount').value = '';
-  document.getElementById('fNote').value = '';
-  document.getElementById('fRec').checked = false;
-  view = document.getElementById('fDate').value.slice(0, 7);
-  render();
-  document.getElementById('fAmount').focus();
+  $('qAmount').value = ''; $('qNote').value = '';
+  view = $('qDate').value.slice(0, 7);
+  $('qOk').classList.add('show'); setTimeout(() => $('qOk').classList.remove('show'), 1400);
+  renderAll();
 });
 
-// Monat wechseln
-function go(k) { view = k === 0 ? ym(new Date()) : addMonths(view, k);
-  document.getElementById('fDate').value = defaultDate(); render(); }
-document.getElementById('prev').onclick = () => go(-1);
-document.getElementById('next').onclick = () => go(1);
-document.getElementById('today').onclick = () => go(0);
+// ---------- Seite 2: Verlauf ----------
+let hFilter = 'all';
+$('hFilter').onclick = ev => { const f = ev.target.dataset.f; if (!f) return; hFilter = f;
+  ev.currentTarget.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); renderHistory(); };
 
-document.getElementById('filter').addEventListener('click', ev => {
-  const f = ev.target.dataset.f; if (!f) return;
-  filter = f;
-  ev.currentTarget.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === f));
-  render();
-});
+function itemHtml(e) {
+  const k = kind(e.cat);
+  const color = e.recurring ? FIX_COLOR : (k ? k.color : OTHER_COLOR);
+  const icon = e.recurring ? '📌' : (k ? k.icon : '•');
+  const d = e.shownDate || e.date;
+  const title = e.note || e.cat;
+  const sub = `${d.slice(8, 10)}.${d.slice(5, 7)}. · ${e.recurring ? (e.type === 'in' ? 'feste Einnahme' : 'Fixkosten') : esc(e.cat)}`;
+  return `<div class="item" data-id="${e.id}">
+    <div class="dot" style="background:color-mix(in srgb, ${color} 18%, transparent)">${icon}</div>
+    <div class="txt"><div>${esc(title)}</div><div class="sub">${sub}</div></div>
+    <div class="amt ${e.type}">${e.type === 'in' ? '+' : '−'} ${fmt(e.amount)}</div></div>`;
+}
+function renderHistory() {
+  // Monate vom ersten Eintrag bis heute (bzw. bis zum spätesten Einzeleintrag)
+  const now = ym(new Date());
+  const starts = data.entries.map(e => e.date.slice(0, 7));
+  if (!starts.length) { $('history').innerHTML = '<div class="card empty">Noch keine Einträge. Trag auf der Übersicht deinen ersten Einkauf ein.</div>'; return; }
+  let first = starts.reduce((a, b) => a < b ? a : b);
+  let last = singles().map(e => e.date.slice(0, 7)).concat(now).reduce((a, b) => a > b ? a : b);
+  let html = '';
+  for (let m = last; m >= first; m = addMonths(m, -1)) {
+    const list = entriesFor(m);
+    if (!list.length) continue;
+    const { i, o } = totals(list);
+    const shown = list.filter(e => hFilter === 'all' || e.type === hFilter);
+    if (!shown.length) continue;
+    html += `<div class="mhead"><strong>${monthName(m)}</strong><span class="sub"><span class="in">+${fmt(i)}</span> · <span class="out">−${fmt(o)}</span></span></div>
+      <div class="card" style="padding:4px 14px">${shown.map(itemHtml).join('')}</div>`;
+  }
+  $('history').innerHTML = html || '<div class="card empty">Keine passenden Einträge.</div>';
+}
+$('history').onclick = ev => { const it = ev.target.closest('.item'); if (it) openItem(it.dataset.id); };
 
-// Bearbeiten
-const dlg = document.getElementById('editDlg');
-const eCat = document.getElementById('eCat');
-document.getElementById('list').addEventListener('click', ev => {
-  const tr = ev.target.closest('tr[data-id]'); if (!tr) return;
-  editing = data.entries.find(e => e.id === tr.dataset.id); if (!editing) return;
-  editType = editing.type;
-  setSeg(document.getElementById('eTypeSeg'), editType);
-  fillCats(eCat, editType, editing.cat);
-  document.getElementById('eAmount').value = String(editing.amount).replace('.', ',');
-  document.getElementById('eNote').value = editing.note || '';
-  document.getElementById('eDate').value = editing.date;
-  document.getElementById('eRec').checked = !!editing.recurring;
-  document.getElementById('eStop').hidden = !editing.recurring || editing.date.slice(0, 7) >= view;
-  document.getElementById('eRecInfo').textContent = editing.recurring
-    ? `Läuft seit ${monthName(editing.date.slice(0, 7))}${editing.end ? ' bis ' + monthName(editing.end) : ''}. Änderungen gelten für alle Monate.` : '';
-  dlg.showModal();
+// ---------- Seite 3: Fixkosten ----------
+$('xStart').value = ym(new Date());
+$('fixForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const amount = parseAmt($('xAmount').value);
+  if (!(amount > 0)) { $('xAmount').focus(); return; }
+  const type = $('xType').value;
+  data.entries.push({ id: uid(), type, amount, cat: type === 'in' ? 'Feste Einnahme' : 'Fixkosten',
+    note: $('xName').value.trim(), date: $('xStart').value + '-01', recurring: true });
+  save(); $('xName').value = ''; $('xAmount').value = ''; $('xStart').value = ym(new Date());
+  renderAll();
 });
-document.getElementById('eTypeSeg').addEventListener('click', ev => {
-  const t = ev.target.dataset.t; if (!t) return;
-  editType = t; setSeg(ev.currentTarget, t); fillCats(eCat, t);
-});
-document.getElementById('editForm').addEventListener('submit', ev => {
-  const amount = parseAmt(document.getElementById('eAmount').value);
+function renderFixed() {
+  const now = ym(new Date());
+  for (const [type, el] of [['out', 'fixOut'], ['in', 'fixIn']]) {
+    const list = fixed().filter(e => e.type === type).sort((a, b) => b.amount - a.amount);
+    const activeSum = list.filter(e => fixActive(e, now)).reduce((s, e) => s + e.amount, 0);
+    $(el).innerHTML = list.length ? list.map(e => {
+      const ended = e.end && e.end < now, future = e.date.slice(0, 7) > now;
+      const info = ended ? `beendet ${monthName(e.end)}` : future ? `ab ${monthName(e.date.slice(0, 7))}` : `seit ${monthName(e.date.slice(0, 7))}${e.end ? ' · bis ' + monthName(e.end) : ''}`;
+      return `<div class="item" data-id="${e.id}" style="${ended ? 'opacity:.45' : ''}">
+        <div class="dot" style="background:color-mix(in srgb, ${type === 'in' ? 'var(--in)' : FIX_COLOR} 18%, transparent)">📌</div>
+        <div class="txt"><div>${esc(e.note || e.cat)}</div><div class="sub">${info}</div></div>
+        <div class="amt ${type}">${fmt(e.amount)}</div></div>`;
+    }).join('') + `<div class="sumline"><span>Pro Monat (aktuell)</span><span class="${type}">${fmt(activeSum)}</span></div>`
+      : `<div class="empty">${type === 'out' ? 'Noch keine fixen Kosten – z. B. Miete, Handy, Versicherung.' : 'Noch keine – z. B. Gehalt.'}</div>`;
+  }
+}
+$('fixOut').onclick = $('fixIn').onclick = ev => { const it = ev.target.closest('.item'); if (it) openItem(it.dataset.id); };
+
+// ---------- Bearbeiten ----------
+let editing = null, eKind = null;
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+function openItem(id) {
+  editing = data.entries.find(e => e.id === id); if (!editing) return;
+  if (editing.recurring) {
+    $('fName').value = editing.note || '';
+    $('fAmount').value = amtStr(editing.amount);
+    $('fType').value = editing.type;
+    $('fStart').value = editing.date.slice(0, 7);
+    const now = ym(new Date());
+    $('fStop').hidden = !!(editing.end && editing.end <= now);
+    $('fInfo').textContent = editing.end ? `Läuft bis ${monthName(editing.end)}.` : 'Kündigen behält die bisherigen Monate im Verlauf. „Ganz löschen“ entfernt ihn auch aus allen vergangenen Monaten.';
+    $('fixDlg').showModal();
+  } else {
+    eKind = kind(editing.cat) ? editing.cat : (editing.type === 'in' ? 'Einnahme' : 'Einkauf Random');
+    chips($('eChips'), eKind, k => eKind = k);
+    $('eAmount').value = amtStr(editing.amount);
+    $('eNote').value = editing.note || '';
+    $('eDate').value = editing.date;
+    $('entryDlg').showModal();
+  }
+}
+$('entryForm').addEventListener('submit', ev => {
+  const amount = parseAmt($('eAmount').value);
   if (!(amount > 0)) { ev.preventDefault(); return; }
-  Object.assign(editing, { type: editType, amount, cat: eCat.value,
-    note: document.getElementById('eNote').value.trim(),
-    date: document.getElementById('eDate').value,
-    recurring: document.getElementById('eRec').checked });
-  if (!editing.recurring) delete editing.end;
-  save(); render();
+  Object.assign(editing, { amount, cat: eKind, type: kind(eKind).type, note: $('eNote').value.trim(), date: $('eDate').value });
+  save(); renderAll();
 });
-document.getElementById('eCancel').onclick = () => dlg.close();
-document.getElementById('eDel').onclick = () => {
-  const msg = editing.recurring ? 'Diesen monatlichen Eintrag in ALLEN Monaten löschen?' : 'Eintrag löschen?';
-  if (!confirm(msg)) return;
-  data.entries = data.entries.filter(e => e !== editing);
-  save(); dlg.close(); render();
-};
-document.getElementById('eStop').onclick = () => {
-  editing.end = addMonths(view, -1);
-  save(); dlg.close(); render();
-};
+$('eDel').onclick = () => { if (!confirm('Eintrag löschen?')) return;
+  data.entries = data.entries.filter(e => e !== editing); save(); $('entryDlg').close(); renderAll(); };
+$('fixEditForm').addEventListener('submit', ev => {
+  const amount = parseAmt($('fAmount').value);
+  if (!(amount > 0)) { ev.preventDefault(); return; }
+  const type = $('fType').value;
+  Object.assign(editing, { amount, type, cat: type === 'in' ? 'Feste Einnahme' : 'Fixkosten', note: $('fName').value.trim(),
+    date: $('fStart').value + editing.date.slice(7) });
+  save(); renderAll();
+});
+$('fStop').onclick = () => { editing.end = ym(new Date()); save(); $('fixDlg').close(); renderAll(); };
+$('fDel').onclick = () => { if (!confirm('Diesen Fixposten aus ALLEN Monaten löschen?')) return;
+  data.entries = data.entries.filter(e => e !== editing); save(); $('fixDlg').close(); renderAll(); };
 
-// Export / Import
+// ---------- Export / Import ----------
 function download(name, text, type) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type }));
-  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-document.getElementById('exportJson').onclick = () =>
-  download(`kosten-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2), 'application/json');
-document.getElementById('exportCsv').onclick = () => {
-  const rows = [['Datum', 'Typ', 'Kategorie', 'Beschreibung', 'Betrag', 'Monatlich']];
-  entriesFor(view).forEach(e => rows.push([e.shownDate || e.date, e.type === 'in' ? 'Einnahme' : 'Ausgabe',
-    e.cat, e.note || '', (e.type === 'in' ? '' : '-') + e.amount.toFixed(2).replace('.', ','), e.recurring ? 'ja' : '']));
+$('exportJson').onclick = () =>
+  download(`kosten-backup-${todayStr()}.json`, JSON.stringify(data, null, 2), 'application/json');
+$('exportCsv').onclick = () => {
+  const rows = [['Datum', 'Typ', 'Kategorie', 'Notiz', 'Betrag', 'Fix']];
+  const starts = data.entries.map(e => e.date.slice(0, 7));
+  if (starts.length) {
+    const first = starts.reduce((a, b) => a < b ? a : b);
+    const last = singles().map(e => e.date.slice(0, 7)).concat(ym(new Date())).reduce((a, b) => a > b ? a : b);
+    for (let m = first; m <= last; m = addMonths(m, 1))
+      entriesFor(m).reverse().forEach(e => rows.push([e.shownDate || e.date, e.type === 'in' ? 'Einnahme' : 'Ausgabe',
+        e.cat, e.note || '', (e.type === 'in' ? '' : '-') + amtStr(e.amount), e.recurring ? 'ja' : '']));
+  }
   const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
-  download(`kosten-${view}.csv`, csv, 'text/csv');
+  download(`kosten-${todayStr()}.csv`, csv, 'text/csv');
 };
-document.getElementById('importJson').onclick = () => document.getElementById('importFile').click();
-document.getElementById('importFile').onchange = async ev => {
+$('importJson').onclick = () => $('importFile').click();
+$('importFile').onchange = async ev => {
   const file = ev.target.files[0]; if (!file) return;
   try {
     const d = JSON.parse(await file.text());
     if (!Array.isArray(d.entries)) throw 0;
     if (!confirm(`Backup mit ${d.entries.length} Einträgen laden? Aktuelle Daten werden ersetzt.`)) return;
-    data = d; save(); render();
+    data = d; save(); renderAll();
   } catch { alert('Datei konnte nicht gelesen werden.'); }
   ev.target.value = '';
 };
 
-render();
+function renderAll() { renderHome(); renderHistory(); renderFixed(); }
+renderAll(); showPage();
 
-// Offline-Fähigkeit + Browser bitten, die Daten nicht automatisch zu löschen
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 </script>
