@@ -1,0 +1,4 @@
+.claude/
+*.json.bak
+kosten-backup-*.json
+kosten-*.csv
