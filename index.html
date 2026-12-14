@@ -138,8 +138,9 @@
         <input id="qNote" type="text" placeholder="Notiz – was hast du gekauft?">
         <div class="row2">
           <input id="qDate" type="date" required>
-          <button class="primary" type="submit">Eintragen</button>
+          <input id="qTime" type="time" aria-label="Uhrzeit">
         </div>
+        <button class="primary" type="submit">Eintragen</button>
         <div class="ok" id="qOk">Gespeichert ✓</div>
       </form>
     </div>
@@ -198,7 +199,7 @@
     <input id="eAmount" class="amount" type="text" inputmode="decimal" required>
     <div class="chips" id="eChips"></div>
     <input id="eNote" type="text" placeholder="Notiz">
-    <input id="eDate" type="date" required>
+    <div class="row2"><input id="eDate" type="date" required><input id="eTime" type="time" aria-label="Uhrzeit"></div>
     <div class="actions">
       <button type="button" class="danger" id="eDel">Löschen</button>
       <button type="button" class="ghost" data-close>Abbrechen</button>
@@ -255,6 +256,7 @@ const eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' 
 const fmt = n => eur.format(n);
 const $ = id => document.getElementById(id);
 function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function nowTime() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function todayStr() { const d = new Date(); return ym(d) + '-' + String(d.getDate()).padStart(2, '0'); }
 function addMonths(m, k) { const [y, mo] = m.split('-').map(Number); return ym(new Date(y, mo - 1 + k, 1)); }
 function monthName(m) { const [y, mo] = m.split('-').map(Number);
@@ -276,7 +278,7 @@ function entriesFor(m) {
   const fx = fixed().filter(e => fixActive(e, m)).map(e => ({ ...e,
     shownDate: m + '-' + String(Math.min(+e.date.slice(8, 10) || 1, last)).padStart(2, '0') }));
   return [...singles().filter(e => e.date.slice(0, 7) === m), ...fx]
-    .sort((a, b) => (b.shownDate || b.date).localeCompare(a.shownDate || a.date));
+    .sort((a, b) => ((b.shownDate || b.date) + (b.time || '')).localeCompare((a.shownDate || a.date) + (a.time || '')));
 }
 function totals(list) {
   let i = 0, o = 0; for (const e of list) e.type === 'in' ? i += e.amount : o += e.amount; return { i, o };
@@ -350,12 +352,22 @@ function chips(el, current, onPick) {
 }
 chips($('qChips'), qKind, k => qKind = k);
 $('qDate').value = todayStr();
+// Uhrzeit läuft automatisch mit, solange du sie nicht selbst änderst
+let qTimeManual = false;
+$('qTime').value = nowTime();
+$('qTime').addEventListener('input', () => qTimeManual = true);
+const refreshNow = () => { if (!qTimeManual) { $('qTime').value = nowTime(); $('qDate').value = todayStr(); } };
+$('qAmount').addEventListener('focus', refreshNow);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshNow(); });
 $('quick').addEventListener('submit', ev => {
   ev.preventDefault();
   const amount = parseAmt($('qAmount').value);
   if (!(amount > 0)) { $('qAmount').focus(); return; }
   const k = kind(qKind);
-  data.entries.push({ id: uid(), type: k.type, amount, cat: k.id, note: $('qNote').value.trim(), date: $('qDate').value, recurring: false });
+  if (!qTimeManual && $('qDate').value === todayStr()) $('qTime').value = nowTime();
+  data.entries.push({ id: uid(), type: k.type, amount, cat: k.id, note: $('qNote').value.trim(), date: $('qDate').value,
+    time: $('qTime').value || undefined, recurring: false });
+  qTimeManual = false;
   save();
   $('qAmount').value = ''; $('qNote').value = '';
   view = $('qDate').value.slice(0, 7);
@@ -374,7 +386,7 @@ function itemHtml(e) {
   const icon = e.recurring ? '📌' : (k ? k.icon : '•');
   const d = e.shownDate || e.date;
   const title = e.note || e.cat;
-  const sub = `${d.slice(8, 10)}.${d.slice(5, 7)}. · ${e.recurring ? (e.type === 'in' ? 'feste Einnahme' : 'Fixkosten') : esc(e.cat)}`;
+  const sub = `${d.slice(8, 10)}.${d.slice(5, 7)}.${e.time && !e.recurring ? ', ' + e.time + ' Uhr' : ''} · ${e.recurring ? (e.type === 'in' ? 'feste Einnahme' : 'Fixkosten') : esc(e.cat)}`;
   return `<div class="item" data-id="${e.id}">
     <div class="dot" style="background:color-mix(in srgb, ${color} 18%, transparent)">${icon}</div>
     <div class="txt"><div>${esc(title)}</div><div class="sub">${sub}</div></div>
@@ -451,13 +463,14 @@ function openItem(id) {
     $('eAmount').value = amtStr(editing.amount);
     $('eNote').value = editing.note || '';
     $('eDate').value = editing.date;
+    $('eTime').value = editing.time || '';
     $('entryDlg').showModal();
   }
 }
 $('entryForm').addEventListener('submit', ev => {
   const amount = parseAmt($('eAmount').value);
   if (!(amount > 0)) { ev.preventDefault(); return; }
-  Object.assign(editing, { amount, cat: eKind, type: kind(eKind).type, note: $('eNote').value.trim(), date: $('eDate').value });
+  Object.assign(editing, { amount, cat: eKind, type: kind(eKind).type, note: $('eNote').value.trim(), date: $('eDate').value, time: $('eTime').value || undefined });
   save(); renderAll();
 });
 $('eDel').onclick = () => { if (!confirm('Eintrag löschen?')) return;
@@ -483,13 +496,13 @@ function download(name, text, type) {
 $('exportJson').onclick = () =>
   download(`kosten-backup-${todayStr()}.json`, JSON.stringify(data, null, 2), 'application/json');
 $('exportCsv').onclick = () => {
-  const rows = [['Datum', 'Typ', 'Kategorie', 'Notiz', 'Betrag', 'Fix']];
+  const rows = [['Datum', 'Uhrzeit', 'Typ', 'Kategorie', 'Notiz', 'Betrag', 'Fix']];
   const starts = data.entries.map(e => e.date.slice(0, 7));
   if (starts.length) {
     const first = starts.reduce((a, b) => a < b ? a : b);
     const last = singles().map(e => e.date.slice(0, 7)).concat(ym(new Date())).reduce((a, b) => a > b ? a : b);
     for (let m = first; m <= last; m = addMonths(m, 1))
-      entriesFor(m).reverse().forEach(e => rows.push([e.shownDate || e.date, e.type === 'in' ? 'Einnahme' : 'Ausgabe',
+      entriesFor(m).reverse().forEach(e => rows.push([e.shownDate || e.date, e.time || '', e.type === 'in' ? 'Einnahme' : 'Ausgabe',
         e.cat, e.note || '', (e.type === 'in' ? '' : '-') + amtStr(e.amount), e.recurring ? 'ja' : '']));
   }
   const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');

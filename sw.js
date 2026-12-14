@@ -1,6 +1,6 @@
 // Offline-Cache: App-Dateien einmal speichern, danach auch ohne Netz nutzbar.
 // Bei jeder Änderung an index.html die Versionsnummer hochzählen, damit Handys die neue Fassung laden.
-const CACHE = "kosten-v3";
+const CACHE = "kosten-v4";
 const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
